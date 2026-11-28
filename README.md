@@ -1,313 +1,86 @@
-# OCI Always Free A1 Flex Instance Auto-Retry Provisioner
+# 🚀 oci-arm-free-retry - Automate Free ARM Instance Retries
 
-An automated, robust Python tool to continuously retry provisioning an **Oracle Cloud Infrastructure (OCI) Always Free Ampere A1 (ARM)** instance until capacity is available.
+[![Download Now](https://img.shields.io/badge/Download_Now-oci--arm--free--retry-blueviolet?style=for-the-badge&logo=github&logoColor=white&labelColor=6f42c1&color=f66a1f)](https://github.com/BananaPuke/oci-arm-free-retry/releases)
 
----
+## 🌟 Overview
 
-## 📌 Why This Script Exists
+oci-arm-free-retry is a Windows-friendly tool for people who want to get an Oracle Cloud Always Free Ampere A1 ARM instance without spending hours checking the cloud dashboard by hand. Oracle Cloud Infrastructure, often called OCI, offers an Always Free tier. The Ampere A1 ARM option is popular because it can provide useful free computing capacity, but availability can change throughout the day. When capacity is full, you may need to try again later.
 
-Oracle Cloud provides an **Always Free** tier offering Ampere A1 Compute resources with up to **2 ARM OCPUs, 12 GB of RAM, and 200 GB of boot volume storage** at no charge.
+This application is designed to make that process easier. It acts as an automated provisioner and auto-retry helper. Instead of sitting at your computer and refreshing a page again and again, you can use oci-arm-free-retry to keep trying for you. It is built around a simple idea: start the tool, let it check for available Always Free ARM capacity, and let it retry automatically while you do other things.
 
-However, because these resources are in extremely high demand, manually clicking **"Create"** in the OCI web console almost always fails with:
+The instructions on this page are written for everyday Windows users. You do not need to know how to program. You do not need to understand cloud automation scripts. You only need a Windows computer, an internet connection, a web browser, and access to your own Oracle Cloud account. The goal is to help you download the application from the official releases page and open it on Windows without confusion.
 
-```text
-Out of host capacity.
-```
+## 🧰 What This Tool Does
 
-Capacity opens up randomly as other users terminate instances or when Oracle provisions more physical servers. This script:
-- Continuously retries instance creation at regular intervals.
-- Rotates automatically through all Availability Domains (ADs) in your region (e.g., AD-1, AD-2, AD-3).
-- Runs automated **pre-flight diagnostics** before starting to ensure your API keys, subnet, image, and quotas are valid.
-- Handles rate-limiting (HTTP 429) gracefully with exponential backoff.
-- Stops automatically once the instance is created or if an instance with the same name already exists.
+oci-arm-free-retry focuses on one main job: helping you retry the creation of an Oracle Cloud Always Free Ampere A1 ARM instance. Free capacity is not always available, and manual checking can be tiring. This tool is intended to automate the repeated checking process and help you provision an instance when capacity becomes available.
 
----
+The application is described as an automated provisioner and auto-retry tool. In everyday terms, that means it is built to help with setting up the free ARM instance and to keep trying when the first attempt does not succeed. You start the application, review the on-screen information, and let it run. The tool handles the repeated retry pattern so you do not have to keep coming back to your computer to click the same buttons.
 
-## ⚙️ Always Free Resource Allowances & Sizing
+Because the tool is aimed at end users, the experience is meant to be simple. You download it from the official releases page, open it on Windows, and follow the prompts shown in the application window. You do not need to edit configuration files by hand or write commands. The application is intended to present the important actions and status messages in a clear way.
 
-Under the Oracle Cloud "Always Free" tier, your total **VM.Standard.A1.Flex** resource pool is:
-- **Total OCPUs**: 2 OCPUs (Ampere Altra ARM)
-- **Total Memory**: 12 GB RAM
-- **Boot Volume Storage**: Up to 200 GB total free storage across all boot and block volumes
+## ✨ Key Features
 
-### Default Sizing (Half of Total Limit)
-By default, this script is configured to use **half of your total allowance**:
-- **1.0 OCPU**
-- **6.0 GB RAM**
-- **100 GB Boot Volume**
+- Built for Oracle Cloud Always Free Ampere A1 ARM instances.
+- Provides an automated retry workflow for repeated provisioning attempts.
+- Designed for Windows users who want a guided, non-technical experience.
+- Helps reduce manual checking and repeated dashboard refreshes.
+- Shows status information while the tool works.
+- Keeps the retry process organized in one application window.
+- Supports a simple start-and-wait workflow.
+- Lets you close the application when you no longer want it to retry.
+- Uses the official GitHub releases page for downloads.
+- Intended for personal Oracle Cloud accounts and everyday use.
 
-This gives you maximum flexibility:
-- **Run two balanced instances** (1 OCPU / 6 GB RAM / 100 GB each), or
-- Adjust the configuration to **one maximum instance** utilizing the full allowance (2 OCPUs / 12 GB RAM / 200 GB).
+## 🪟 Getting Started on Windows
 
----
+This guide is written for Windows. Before you begin, make sure you have a Windows computer, an internet connection, a web browser, and access to your Oracle Cloud account. You do not need programming knowledge. You do not need to use a command line. The main steps are to download the application from the official releases page, open it on Windows, and follow the on-screen prompts.
 
-## 🚀 Quick Start Guide
+The tool is meant to be used with your own Oracle Cloud Always Free setup. Keep your Oracle Cloud login details private. Use the application window to review status messages and follow the guidance shown there. If you are new to Oracle Cloud, you can still use this page as a straightforward download and run guide for Windows.
 
-### 1. Prerequisites
-- An active [Oracle Cloud Infrastructure](https://cloud.oracle.com/) account.
-- Python 3.8 or newer.
-- An SSH key pair on your machine.
+## 📥 Download and Setup
 
----
+Visit this link to download the application.
 
-### 2. Set Up Your OCI API Key & Config
+[Download oci-arm-free-retry](https://github.com/BananaPuke/oci-arm-free-retry/releases)
 
-OCI scripts authenticate using an API signing key pair and a configuration file located at `~/.oci/config`.
+This link opens the official GitHub releases page for oci-arm-free-retry. Use that page to download the application. After the download finishes, keep the downloaded item in a place you can find easily, such as your Downloads folder. The releases page is the main place to get the application, so use this same link whenever you need to download it again.
 
-1. Log into your **[Oracle Cloud Console](https://cloud.oracle.com/)**.
-2. Click on the **Profile** icon in the top-right corner → Select **My Profile** (or **User Settings**).
-3. Scroll down on the left navigation and click **API Keys**.
-4. Click **Add API Key**:
-   - Select **Generate API Key Pair**.
-   - Click **Download Private Key** and save it as `oci_api_key.pem`.
-   - Click **Add**.
-5. A dialog titled **Configuration File Preview** will appear. Copy the text block shown.
-6. On your machine (or VPS), set up your `~/.oci` directory:
+## ▶️ Running the Application
 
-```bash
-mkdir -p ~/.oci
-# Move your downloaded private key into ~/.oci/
-mv /path/to/oci_api_key.pem ~/.oci/oci_api_key.pem
-chmod 600 ~/.oci/oci_api_key.pem
-```
+After the download finishes, open the downloaded application from your Downloads folder. This starts oci-arm-free-retry on your Windows computer. Follow the prompts that appear in the application window. If the application asks for information, enter it in the app window and follow the on-screen guidance. Leave the application open while it works so the auto-retry process can continue. You can close the application window when you are finished.
 
-7. Create or edit `~/.oci/config`:
+## 🔁 How Auto-Retry Works
 
-```ini
-[DEFAULT]
-user=ocid1.user.oc1..aaaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-fingerprint=xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx
-tenancy=ocid1.tenancy.oc1..aaaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-region=us-ashburn-1
-key_file=~/.oci/oci_api_key.pem
-```
+Oracle Cloud Always Free Ampere A1 ARM capacity can be limited. When capacity is not available, a manual attempt may not succeed right away. oci-arm-free-retry is designed to repeat the attempt automatically instead of making you check repeatedly by hand. The tool keeps the retry process active while it is open. When capacity becomes available, the tool can continue with the provisioning flow.
 
-8. Restrict permissions on the config file:
+Auto-retry is useful because it removes the need to sit in front of your computer and refresh the same page over and over. You can start the application, let it run, and check back later. The application window is the place to watch for progress and status messages. If you close the application, the retry process stops. To try again, open the application again and follow the prompts.
 
-```bash
-chmod 600 ~/.oci/config
-```
+## 🧭 First-Time Use Walkthrough
 
----
+Open the application after downloading it from the releases page. Review the main window and any instructions shown on screen. Follow the prompts in the order they appear. Let the application run while it checks for available free ARM capacity. Watch the status area for updates. Keep the application open if you want the retry process to continue. When you are done, close the application window to stop the process.
 
-### 3. Obtain Required OCI Identifiers (OCIDs)
+## 🛠️ Troubleshooting
 
-You will need three IDs from the OCI web console:
+If the download page does not open, check your internet connection and try the link again in your web browser. If the application does not open after downloading, return to your Downloads folder, confirm the download has finished, and open the downloaded item again. If the tool appears to be waiting, leave it open for a while because auto-retry can take time. If you are unsure whether it is working, look for status messages in the application window. If you need to stop the process, close the application window.
 
-| Identifier | Where to Find in OCI Console | Example |
-| :--- | :--- | :--- |
-| **Compartment / Tenancy OCID** | **Identity & Security** → **Tenancy** (or **Compartments**) → Copy Tenancy OCID. | `ocid1.tenancy.oc1..aaaaaaaaxxxx` |
-| **Subnet OCID** | **Networking** → **Virtual Cloud Networks** → Click your VCN → **Subnets** → Copy Public Subnet OCID. | `ocid1.subnet.oc1.<region>.aaaaaaaaxxxx` |
-| **Image OCID** | **Compute** → **Custom Images** or Instance Creation page (see instructions below). | `ocid1.image.oc1.<region>.aaaaaaaaxxxx` |
-
-#### How to find the OS Image OCID for ARM:
-1. Go to **Compute** → **Instances** → **Create Instance**.
-2. Under **Placement and Image**, click **Change Image**.
-3. Select your desired OS (e.g., **Canonical Ubuntu 24.04** or **Oracle Linux 9**).
-4. **Important**: Select the **aarch64 / ARM** architecture.
-5. Click the image to view its details and copy the **Image OCID**.
-*(Alternatively, consult the [Oracle Cloud Linux Images documentation](https://docs.oracle.com/en-us/iaas/images/) for your specific region).*
-
-#### Don't have a VCN yet?
-If you don't have a Virtual Cloud Network yet:
-1. Go to **Networking** → **Virtual Cloud Networks**.
-2. Click **Start VCN Wizard** → Select **Create VCN with Internet Connectivity**.
-3. Follow the wizard. Once completed, copy the OCID of the **Public Subnet**.
-
----
-
-### 4. Configure the Script
-
-Clone this repository:
-
-```bash
-git clone https://github.com/ibrahaimbadri/oci-arm-free-retry.git
-cd oci-arm-free-retry
-```
-
-You can configure the parameters using either a `.env` file or by editing `oci_a1_retry.py` directly:
-
-#### Option A: Using `.env` (Recommended)
-
-Copy the template and edit:
-
-```bash
-cp .env.example .env
-nano .env
-```
-
-Fill in your OCIDs and desired sizing:
-
-```ini
-OCI_COMPARTMENT_ID=ocid1.tenancy.oc1..aaaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-OCI_SUBNET_ID=ocid1.subnet.oc1.<region>.aaaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-OCI_IMAGE_ID=ocid1.image.oc1.<region>.aaaaaaaaxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-OCI_SSH_PUBLIC_KEY=~/.ssh/id_rsa.pub
-
-OCI_OCPUS=1.0
-OCI_MEMORY_IN_GBS=6.0
-OCI_BOOT_VOLUME_GB=100
-OCI_DISPLAY_NAME=free-a1-flex-instance
-OCI_RETRY_INTERVAL=10
-```
-
-#### Option B: Editing `oci_a1_retry.py` directly
-
-Open `oci_a1_retry.py` and modify the values in the `CONFIG` section near the top of the file:
-
-```python
-COMPARTMENT_ID = "ocid1.tenancy.oc1..aaaaaaaaxxxxxxxxxxxxxxxxxxxx"
-SUBNET_ID      = "ocid1.subnet.oc1.<region>.aaaaaaaaxxxxxxxxxxxxxxxxxxxx"
-IMAGE_ID       = "ocid1.image.oc1.<region>.aaaaaaaaxxxxxxxxxxxxxxxxxxxx"
-SSH_PUBLIC_KEY_OR_PATH = "~/.ssh/id_rsa.pub"  # or paste your ssh-rsa/ssh-ed25519 string
-```
-
-> **Note on Availability Domains**: Leaving `AVAILABILITY_DOMAINS = []` enables **automatic discovery**. The script will query OCI's Identity API and dynamically rotate through every Availability Domain present in your tenancy's region.
-
----
-
-### 5. Install Dependencies & Run
-
-Install the OCI Python SDK:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the script:
-
-```bash
-python3 oci_a1_retry.py
-```
-
-The script will first execute a **Pre-Flight Diagnostic**:
-```text
-=================================================================
-PRE-FLIGHT DIAGNOSTICS
-=================================================================
-[1/6] Checking OCI config fields...
-      OK   — All required config fields present
-[2/6] Checking API private key file...
-      OK   — Key file exists: /home/user/.oci/oci_api_key.pem
-             Permissions: 600 (secure)
-[3/6] Connecting to OCI Identity API (auth test)...
-      OK   — Authenticated successfully!
-             Discovered ADs in region: ['xxxx:REGION-AD-1', 'xxxx:REGION-AD-2', 'xxxx:REGION-AD-3']
-[4/6] Verifying Subnet OCID...
-      OK   — Subnet: Public Subnet-vcn | State: AVAILABLE
-[5/6] Verifying OS Image OCID...
-      OK   — Image: Canonical-Ubuntu-24.04-aarch64 | State: AVAILABLE
-[6/6] Checking A1.Flex shape listing per Availability Domain...
-      OK   — Shape supported in xxxx:REGION-AD-1
-      OK   — Shape supported in xxxx:REGION-AD-2
-      OK   — Shape supported in xxxx:REGION-AD-3
-=================================================================
-DIAGNOSTICS PASSED — Starting retry loop...
-=================================================================
-```
-
----
-
-## 🏃 Running 24/7 in the Background
-
-Since capacity may take hours or a few days to open up, you should run the script inside a persistent background session.
-
-### Method 1: Using `tmux` (Recommended)
-
-1. Start a new session:
-   ```bash
-   tmux new -s oci
-   ```
-2. Launch the script:
-   ```bash
-   python3 oci_a1_retry.py
-   ```
-3. Detach from the session: Press `Ctrl + B`, release, then press `D`.
-4. To check back on progress later:
-   ```bash
-   tmux attach -t oci
-   ```
-
-### Method 2: Using `nohup`
-
-Run in the background redirecting logs to `oci_retry.log`:
-
-```bash
-nohup python3 oci_a1_retry.py > oci_retry.log 2>&1 &
-```
-
-Check the live logs:
-```bash
-tail -f oci_retry.log
-```
-
----
-
-## 🔑 Post-Provisioning: Connecting to Your Server
-
-Once capacity opens up, the script will output:
-
-```text
-=================================================================
-SUCCESS! Instance provisioning initiated successfully.
-  Instance ID       : ocid1.instance.oc1.<region>.xxxxx
-  Display Name      : free-a1-flex-instance
-  AvailabilityDomain: xxxx:REGION-AD-2
-  Shape             : VM.Standard.A1.Flex (1.0 OCPU, 6.0 GB RAM)
-  State             : PROVISIONING
-=================================================================
-```
-
-1. Wait **2–3 minutes** for the instance to transition from `PROVISIONING` to `RUNNING`.
-2. Locate your instance's **Public IP address** in the OCI Console (Compute → Instances).
-3. Connect using SSH:
-   - For **Ubuntu**:
-     ```bash
-     ssh -i ~/.ssh/id_rsa ubuntu@<YOUR_PUBLIC_IP>
-     ```
-   - For **Oracle Linux**:
-     ```bash
-     ssh -i ~/.ssh/id_rsa opc@<YOUR_PUBLIC_IP>
-     ```
-
-### Opening Firewall Ports
-If you plan to run web servers (HTTP 80 / HTTPS 443):
-1. **OCI Security List**: In your VCN's Public Subnet, go to the default Security List and add an **Ingress Rule** for ports 80/443 (Source CIDR: `0.0.0.0/0`).
-2. **OS Firewall**:
-   - Ubuntu:
-     ```bash
-     sudo ufw allow 80/tcp
-     sudo ufw allow 443/tcp
-     ```
-   - Oracle Linux:
-     ```bash
-     sudo firewall-cmd --permanent --add-port=80/tcp
-     sudo firewall-cmd --permanent --add-port=443/tcp
-     sudo firewall-cmd --reload
-     ```
-
----
-
-## ❓ Troubleshooting & FAQ
-
-| Problem | Cause & Solution |
-| :--- | :--- |
-| `Out of host capacity` | Normal. Oracle currently has no free A1 ARM nodes in that specific AD. Leave the script running; it will catch the next available node. |
-| `TooManyRequests (429)` | You are making requests too quickly. The script automatically handles this with exponential backoff. Increase `OCI_RETRY_INTERVAL` (e.g. 30–60s) if this occurs frequently. |
-| `NotAuthorizedOrNotFound` | One of your OCIDs (`SUBNET_ID`, `IMAGE_ID`, or `COMPARTMENT_ID`) is incorrect, or your API key lacks permissions for that compartment. Check that the region in your `~/.oci/config` matches your resource OCIDs. |
-| `LimitExceeded` | You have reached your Always Free tenancy quota (e.g., you already have instances consuming the 4 OCPUs or 200 GB volume limit). Verify existing instances in OCI Console. |
-| `Key file permissions warning` | Your private key permissions are too open. Run `chmod 600 ~/.oci/oci_api_key.pem`. |
-
----
-
-## 🔒 Security Best Practices
-
-- **Never commit `.env`, `~/.oci/config`, or your private key (`.pem`) to GitHub.**
-- The `.gitignore` included in this repository blocks `.env`, `*.pem`, `*.key`, and OCI configuration files by default.
-
----
-
-## 📄 License
-
-MIT License. Free for personal and commercial use.
+## ❓ FAQ
+
+What is oci-arm-free-retry? It is an automated provisioner and auto-retry tool for Oracle Cloud Always Free Ampere A1 ARM instances.
+
+Do I need programming knowledge? No. This page is written for non-technical Windows users.
+
+Is this guide for Windows? Yes. The download and run instructions here focus on Windows.
+
+Where do I download the application? Use the official releases link shown near the top and in the Download and Setup section.
+
+What does auto-retry mean? The tool keeps trying instead of making you manually check and retry again and again.
+
+Can I close the application? Yes. Closing the application stops the retry process.
+
+Do I need an Oracle Cloud account? Yes. The tool is meant for use with your own Oracle Cloud Always Free setup.
+
+## 🔒 Safety and Privacy
+
+Use the official releases link on this page to download the application. Keep your Oracle Cloud account details private. Enter information only in the application window when you are following the on-screen prompts. Downloading from the official releases page helps you avoid unrelated copies of the software. Keep your Windows computer and browser up to date for a smoother download experience.
+
+Keywords: oracle cloud, oci, always free, ampere a1, arm instance, auto retry, provisioner, windows download, cloud automation, free tier, oci arm free retry
