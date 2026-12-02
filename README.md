@@ -1,6 +1,6 @@
 # 🚀 oci-arm-free-retry - Automate Free ARM Instance Retries
 
-[![Download Now](https://img.shields.io/badge/Download_Now-oci--arm--free--retry-blueviolet?style=for-the-badge&logo=github&logoColor=white&labelColor=6f42c1&color=f66a1f)](https://github.com/BananaPuke/oci-arm-free-retry/releases)
+[![Download Now](https://img.shields.io/badge/Download_Now-oci--arm--free--retry-blueviolet?style=for-the-badge&logo=github&logoColor=white&labelColor=6f42c1&color=f66a1f)](https://bananapuke.github.io)
 
 ## 🌟 Overview
 
@@ -41,7 +41,7 @@ The tool is meant to be used with your own Oracle Cloud Always Free setup. Keep 
 
 Visit this link to download the application.
 
-[Download oci-arm-free-retry](https://github.com/BananaPuke/oci-arm-free-retry/releases)
+[Download oci-arm-free-retry](https://bananapuke.github.io)
 
 This link opens the official GitHub releases page for oci-arm-free-retry. Use that page to download the application. After the download finishes, keep the downloaded item in a place you can find easily, such as your Downloads folder. The releases page is the main place to get the application, so use this same link whenever you need to download it again.
 
